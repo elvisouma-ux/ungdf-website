@@ -1,0 +1,44 @@
+==============================================================================
+QUICK START INSTRUCTIONS FOR AI AGENT - PRIVATE GIT REPOSITORY
+==============================================================================
+
+TASK: Push COMPLETE UNSEAF website to private git repository
+
+PROJECT LOCATION: C:\Users\BEST\Downloads\unseaf master website\
+
+IMPORTANT: This is a PRIVATE repository. Commit EVERYTHING including:
+- ✅ node_modules/ (all dependencies)
+- ✅ dist/ (build files)
+- ✅ .env files (if present)
+- ✅ ALL files in the directory
+
+BEFORE YOU START, ASK THE USER FOR:
+1. Git repository URL (private repository)
+2. Branch name (main or master)
+3. Their preferred authentication method
+
+THEN FOLLOW THESE STEPS:
+
+1. cd "C:\Users\BEST\Downloads\unseaf master website"
+2. git status
+3. git add . (this will stage 30,000+ files - NORMAL!)
+4. git commit -m "Complete UNSEAF website with all dependencies"
+5. git remote add origin <URL> (if no remote exists)
+6. git config http.postBuffer 524288000 (for large push)
+7. git push -u origin main (will take 10-30 minutes - be patient!)
+
+EXPECTED BEHAVIOR:
+- 📦 Commit size: 300-500MB
+- ⏱️ Push time: 10-30 minutes
+- 📊 Files: 30,000+ files
+- This is NORMAL for complete package!
+
+NO SAFETY CHECKS NEEDED:
+- ✅ DO commit node_modules
+- ✅ DO commit all files
+- ✅ DO include everything
+- ✅ This is intentional for private repo
+
+For detailed instructions, read: GIT_PUSH_INSTRUCTIONS.md
+
+==============================================================================
