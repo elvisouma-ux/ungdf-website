@@ -1,302 +1,267 @@
-import React from 'react';
-import { Target, Users, Zap, Globe, Heart, TrendingUp, ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, CheckCircle } from 'lucide-react';
+import Reveal from '@/components/Reveal';
+
+const programs = [
+  {
+    id: 'crisis-response',
+    emoji: '🆘',
+    title: 'Crisis Response & Recovery',
+    tagline: 'When disaster strikes, we respond.',
+    description:
+      'Our Crisis Response & Recovery program bridges the gap between emergency humanitarian aid and sustainable economic recovery. We deploy enterprise support within 72 hours of crisis onset, helping communities rebuild through entrepreneurship, flexible financing, and community-based recovery planning.',
+    features: [
+      'Rapid Assessment & Deployment within 72 hours',
+      'Emergency Business Continuity Support',
+      'Crisis-Adapted Training Programs',
+      'Flexible Funding for Unstable Environments',
+      'Psychosocial Support integrated with business development',
+      'Community-Based Recovery Planning',
+    ],
+    stats: { countries: '25+', people: '3,500+', funding: '$25M+' },
+    partners: 'UNHCR · OCHA · WFP · UNDP',
+    highlight: { label: 'Afghanistan Women Recovery', result: '500+ women entrepreneurs supported, 85% business survival at 12 months' },
+  },
+  {
+    id: 'womens-empowerment',
+    emoji: '👩‍💼',
+    title: "Women's Economic Empowerment",
+    tagline: 'Equal access. Lasting opportunity.',
+    description:
+      "Our flagship gender program goes beyond microfinance to address the full ecosystem preventing women from participating in economic life — from legal literacy to childcare support to market access. We work to transform individual economic prospects and the broader systems that sustain them.",
+    features: [
+      'Gender-Responsive Business Development Services',
+      "Women-Only Safe Spaces for Training & Networking",
+      'Childcare & Family Support Services',
+      'Legal Literacy and Rights Awareness',
+      'Market Access and Value Chain Integration',
+      'Leadership Development and Mentorship Networks',
+    ],
+    stats: { countries: '30+', people: '4,200+', funding: '$18M+' },
+    partners: 'UNICEF · UNFPA · UN Women',
+    highlight: { label: 'Ghana Digital Skills Program', result: '800+ young women trained, 150+ tech startups launched, 60% increase in women-led tech businesses' },
+  },
+  {
+    id: 'youth-innovation',
+    emoji: '⚡',
+    title: 'Youth Innovation & Technology',
+    tagline: "Young people building tomorrow's economies.",
+    description:
+      "Young entrepreneurs in developing economies face a double challenge: limited access to technology training combined with economic systems that haven't adapted to digital opportunities. Our program delivers comprehensive technical skills, startup incubation, mentorship networks, and access to international markets and funding.",
+    features: [
+      'Digital Literacy and Advanced Technical Training',
+      'Innovation Labs & Maker Spaces',
+      'Startup Incubation and Acceleration',
+      'Mentorship Networks with Global Tech Leaders',
+      'Access to International Markets and Investors',
+      'Intellectual Property and Legal Support',
+    ],
+    stats: { countries: '20+', people: '2,800+', funding: '$22M+' },
+    partners: 'UNICEF · UNESCO · ITU',
+    highlight: { label: 'UNICEF Venture Fund Partnership', result: '50+ tech startups supported, 500,000+ young people reached, $12M+ in follow-on funding secured' },
+  },
+  {
+    id: 'partnership-development',
+    emoji: '🌐',
+    title: 'Partnership Development',
+    tagline: 'No organization solves this alone.',
+    description:
+      'Partnership Development is the strategic backbone that enables all UNGDF programs to achieve scale and sustainability. We design genuine collaborative frameworks where each partner contributes unique strengths toward shared development objectives — beyond traditional donor-recipient relationships.',
+    features: [
+      'Strategic Partnership Design & Management',
+      'Multi-Stakeholder Platform Development',
+      'Capacity Building for Partner Organizations',
+      'Joint Program Development & Implementation',
+      'Knowledge Sharing & Best Practice Exchange',
+      'Impact Measurement & Reporting Systems',
+    ],
+    stats: { countries: '50+', people: '10,000+', funding: '$90M+' },
+    partners: 'UN System · Development Banks · Private Sector',
+    highlight: { label: 'CAF-UNDP-UNFPA Blended Finance', result: '$90M+ mobilized across 15+ Latin American countries, new models replicated globally' },
+  },
+  {
+    id: 'blended-finance',
+    emoji: '📈',
+    title: 'Blended Finance & Innovation',
+    tagline: 'Combining capital types for maximum reach.',
+    description:
+      'We pioneer financing mechanisms that bridge the gap between grant funding and commercial capital. By strategically combining public, private, and philanthropic capital, we unlock development outcomes that no single capital type could achieve alone — creating sustainable, scalable impact.',
+    features: [
+      'Innovative Financial Instrument Design',
+      'Risk Assessment & Mitigation Strategies',
+      'Impact Investment Facilitation',
+      'Guarantee and Insurance Mechanisms',
+      'Results-Based Financing Programs',
+      'Capital Market Development Support',
+    ],
+    stats: { countries: '35+', people: '6,500+', funding: '$120M+' },
+    partners: 'Development Banks · Impact Investors · Foundations',
+    highlight: { label: 'Uzbekistan Business Development Bank', result: '2,000+ SMEs supported, $15M+ financing facilitated, 8,000+ jobs created' },
+  },
+  {
+    id: 'capacity-building',
+    emoji: '🎓',
+    title: 'Capacity Building & Training',
+    tagline: 'Knowledge that outlasts our presence.',
+    description:
+      'Sustainable development requires improvements in human and institutional capacity, not just funding. Our approach creates comprehensive learning ecosystems at multiple levels — from individual entrepreneurs to community organizations to government institutions — ensuring capacity building creates lasting institutional change.',
+    features: [
+      'Comprehensive Entrepreneurship Curricula',
+      'Train-the-Trainer Programs for Local Capacity',
+      'Digital Learning Platforms & Resources',
+      'Peer-to-Peer Learning Networks',
+      'Institutional Development Support',
+      'Monitoring and Evaluation Training',
+    ],
+    stats: { countries: '40+', people: '8,000+', funding: '$30M+' },
+    partners: 'UNESCO · ILO · Local Universities',
+    highlight: { label: 'Albania Youth Guarantee Program', result: '1,500+ young people trained, 400+ businesses launched, 75% employment rate post-training' },
+  },
+];
 
 const Programs = () => {
-  const programs = [
-    {
-      id: 'crisis-response',
-      title: 'Crisis Response & Recovery',
-      icon: Target,
-      description: 'Rapid deployment of enterprise support in emergency situations, helping communities rebuild through entrepreneurship.',
-      longDescription: 'Our Crisis Response & Recovery program represents the core of UNSEAF\'s mission to bridge humanitarian response with sustainable development. When disasters strike, conflicts erupt, or communities face sudden economic disruption, traditional humanitarian aid provides essential immediate relief. However, the transition from emergency response to long-term recovery often leaves a critical gap where communities struggle to rebuild their economic foundations. This is where UNSEAF steps in with our specialized approach to crisis-responsive enterprise development.',
-      keyFeatures: [
-        'Rapid Assessment and Deployment within 72 hours of crisis onset',
-        'Emergency Business Continuity Support for existing enterprises',
-        'Crisis-Adapted Training Programs for new entrepreneurs',
-        'Flexible Funding Mechanisms designed for unstable environments',
-        'Psychosocial Support integrated with business development',
-        'Community-Based Recovery Planning with local stakeholders'
-      ],
-      impact: {
-        countries: '25+',
-        entrepreneurs: '3,500+',
-        funding: '$25M+',
-        partnerships: 'UNHCR, OCHA, WFP'
-      },
-      caseStudy: {
-        title: 'Afghanistan Women Entrepreneurs Recovery Program',
-        location: 'Kabul, Afghanistan',
-        description: 'Following the humanitarian crisis in Afghanistan, UNSEAF partnered with UNHCR to establish the Integrated Services and Facilities Centre, providing women entrepreneurs with safe spaces, training, and micro-financing opportunities.',
-        results: [
-          '500+ women entrepreneurs supported',
-          '200+ businesses launched or restored',
-          '1,200+ jobs created',
-          '85% business survival rate after 12 months'
-        ]
-      }
-    },
-    {
-      id: 'womens-empowerment',
-      title: 'Women\'s Economic Empowerment',
-      icon: Users,
-      description: 'Gender-focused enterprise development initiatives that create lasting economic opportunities for women worldwide.',
-      longDescription: 'Women\'s Economic Empowerment stands as one of UNSEAF\'s flagship programs, recognizing that sustainable development cannot be achieved without addressing the systemic barriers that prevent women from fully participating in economic life. Our approach goes beyond traditional microfinance or skills training to address the complex web of social, cultural, economic, and legal factors that limit women\'s entrepreneurial potential. We work with communities to transform not just individual women\'s economic prospects, but the broader ecosystem that supports women\'s economic participation.',
-      keyFeatures: [
-        'Gender-Responsive Business Development Services',
-        'Women-Only Safe Spaces for training and networking',
-        'Childcare and Family Support Services',
-        'Legal Literacy and Rights Awareness Programs',
-        'Market Access and Value Chain Integration',
-        'Leadership Development and Mentorship Networks'
-      ],
-      impact: {
-        countries: '30+',
-        entrepreneurs: '4,200+',
-        funding: '$18M+',
-        partnerships: 'UNICEF, UNFPA, UN Women'
-      },
-      caseStudy: {
-        title: 'Ghana Digital Skills and Startup Acceleration',
-        location: 'Accra, Ghana',
-        description: 'In partnership with UNICEF Ghana, UNSEAF launched a comprehensive program addressing the digital skills gap among young women entrepreneurs, providing technology training, startup incubation, and market access support.',
-        results: [
-          '800+ young women trained in digital skills',
-          '150+ tech startups launched',
-          '2,000+ indirect jobs created',
-          '60% increase in women-led tech businesses'
-        ]
-      }
-    },
-    {
-      id: 'youth-innovation',
-      title: 'Youth Innovation & Technology',
-      icon: Zap,
-      description: 'Supporting young entrepreneurs in developing digital and technical skills for tomorrow\'s economy.',
-      longDescription: 'The Youth Innovation & Technology program recognizes that young people are not just the leaders of tomorrow, but the innovators of today. In an increasingly digital world, young entrepreneurs in developing countries often face a double challenge: limited access to technology and training, combined with economic systems that haven\'t yet adapted to digital opportunities. Our program addresses these challenges by providing comprehensive support that combines technical skills development with entrepreneurship training, mentorship, and access to markets and funding.',
-      keyFeatures: [
-        'Digital Literacy and Advanced Technical Training',
-        'Innovation Labs and Maker Spaces',
-        'Startup Incubation and Acceleration Programs',
-        'Mentorship Networks with Global Tech Leaders',
-        'Access to International Markets and Investors',
-        'Intellectual Property and Legal Support'
-      ],
-      impact: {
-        countries: '20+',
-        entrepreneurs: '2,800+',
-        funding: '$22M+',
-        partnerships: 'UNICEF, UNESCO, ITU'
-      },
-      caseStudy: {
-        title: 'UNICEF Venture Fund Technology Partnership',
-        location: 'Global Initiative',
-        description: 'UNSEAF partners with UNICEF\'s Venture Fund to identify and support frontier technologies that can benefit children and young people, with a focus on health, education, and economic opportunities.',
-        results: [
-          '50+ technology startups supported',
-          '15+ breakthrough innovations scaled',
-          '500,000+ young people reached',
-          '$12M+ in follow-on funding secured'
-        ]
-      }
-    },
-    {
-      id: 'partnership-development',
-      title: 'Partnership Development',
-      icon: Globe,
-      description: 'Building strategic alliances with UN agencies, governments, and private sector partners to maximize impact.',
-      longDescription: 'Partnership Development is the strategic foundation that enables all of UNSEAF\'s other programs to achieve scale and sustainability. We recognize that the complex challenges facing crisis-affected and vulnerable communities cannot be solved by any single organization, no matter how well-intentioned or well-resourced. Our approach to partnership development goes beyond traditional donor-recipient relationships to create genuine collaborative frameworks where each partner contributes their unique strengths and expertise toward shared objectives.',
-      keyFeatures: [
-        'Strategic Partnership Design and Management',
-        'Multi-Stakeholder Platform Development',
-        'Capacity Building for Partner Organizations',
-        'Joint Program Development and Implementation',
-        'Knowledge Sharing and Best Practice Exchange',
-        'Impact Measurement and Reporting Systems'
-      ],
-      impact: {
-        countries: '50+',
-        entrepreneurs: '10,000+',
-        funding: '$90M+',
-        partnerships: 'UN System, Development Banks, Private Sector'
-      },
-      caseStudy: {
-        title: 'CAF-UNDP-UNFPA Blended Finance Partnership',
-        location: 'Latin America and Caribbean',
-        description: 'UNSEAF facilitated a groundbreaking $90 million blended finance partnership between the Development Bank of Latin America and the Caribbean (CAF), UNDP, and UNFPA, creating innovative financing mechanisms for sustainable development.',
-        results: [
-          '$90M+ in blended finance mobilized',
-          '15+ countries participating',
-          '5,000+ enterprises supported',
-          'New financing models replicated globally'
-        ]
-      }
-    },
-    {
-      id: 'blended-finance',
-      title: 'Blended Finance & Innovation',
-      icon: TrendingUp,
-      description: 'Pioneering innovative financing mechanisms that combine public, private, and philanthropic capital for maximum impact.',
-      longDescription: 'Blended Finance & Innovation represents UNSEAF\'s cutting-edge approach to addressing the persistent funding gaps that limit the scale and sustainability of development programs. Traditional development financing often struggles to bridge the gap between grant funding, which can support early-stage and high-risk activities, and commercial financing, which requires proven business models and established returns. Our blended finance approach strategically combines different types of capital to create financing solutions that are both impactful and sustainable.',
-      keyFeatures: [
-        'Innovative Financial Instrument Design',
-        'Risk Assessment and Mitigation Strategies',
-        'Impact Investment Facilitation',
-        'Guarantee and Insurance Mechanisms',
-        'Results-Based Financing Programs',
-        'Capital Market Development Support'
-      ],
-      impact: {
-        countries: '35+',
-        entrepreneurs: '6,500+',
-        funding: '$120M+',
-        partnerships: 'Development Banks, Impact Investors, Foundations'
-      },
-      caseStudy: {
-        title: 'Uzbekistan Business Development Bank Partnership',
-        location: 'Uzbekistan',
-        description: 'UNSEAF facilitated a comprehensive partnership between UNDP and Uzbekistan\'s Business Development Bank, creating new financing mechanisms for small and medium enterprises in the country.',
-        results: [
-          '2,000+ SMEs supported',
-          '$15M+ in financing facilitated',
-          '8,000+ jobs created',
-          'New financial products developed'
-        ]
-      }
-    },
-    {
-      id: 'capacity-building',
-      title: 'Capacity Building & Training',
-      icon: Heart,
-      description: 'Comprehensive training and capacity building programs that create lasting institutional change.',
-      longDescription: 'Capacity Building & Training forms the educational backbone of all UNSEAF programs, recognizing that sustainable development requires not just financial resources or technical solutions, but fundamental improvements in human and institutional capacity. Our approach to capacity building goes beyond traditional training workshops to create comprehensive learning ecosystems that support continuous improvement and adaptation. We work at multiple levels, from individual entrepreneurs to community organizations to government institutions, ensuring that capacity building efforts create lasting change.',
-      keyFeatures: [
-        'Comprehensive Entrepreneurship Curricula',
-        'Train-the-Trainer Programs for Local Capacity',
-        'Digital Learning Platforms and Resources',
-        'Peer-to-Peer Learning Networks',
-        'Institutional Development Support',
-        'Monitoring and Evaluation Training'
-      ],
-      impact: {
-        countries: '40+',
-        entrepreneurs: '8,000+',
-        funding: '$30M+',
-        partnerships: 'UNESCO, ILO, Local Universities'
-      },
-      caseStudy: {
-        title: 'Albania Youth Guarantee Program',
-        location: 'Albania',
-        description: 'In partnership with UNDP and UNICEF, UNSEAF developed a comprehensive youth employment program that combines skills training, entrepreneurship development, and job placement services.',
-        results: [
-          '1,500+ young people trained',
-          '400+ businesses launched',
-          '75% employment rate post-training',
-          'Program model adopted nationally'
-        ]
-      }
-    }
-  ];
+  const [active, setActive] = useState(0);
+  const p = programs[active];
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="unseaf-gradient text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">Our Programs</h1>
-            <p className="text-xl md:text-2xl max-w-4xl mx-auto opacity-90">
-              Comprehensive enterprise acceleration programs designed to create lasting impact 
-              in crisis-affected and vulnerable communities worldwide.
+      {/* ─── Hero ─── */}
+      <section
+        className="pt-32 pb-20 text-white text-center"
+        style={{ background: 'linear-gradient(135deg, #001426 0%, #0052a3 100%)' }}
+      >
+        <div className="max-w-4xl mx-auto px-6">
+          <Reveal>
+            <span className="text-xs font-bold tracking-widest text-white/40 uppercase">Our Work</span>
+            <h1 className="text-5xl md:text-6xl font-black mt-3 mb-5">Six Core Programs</h1>
+            <p className="text-white/60 text-lg max-w-2xl mx-auto">
+              Each program is designed to address specific challenges while working synergistically
+              to deliver transformative development outcomes at global scale.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Programs Overview */}
-      <section className="unseaf-section bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-6 text-gray-900">Six Core Program Areas</h2>
-            <p className="text-xl text-gray-600 max-w-4xl mx-auto">
-              Each program is designed to address specific challenges while working synergistically 
-              to create comprehensive support for sustainable enterprise development.
-            </p>
-          </div>
-          
-          <div className="space-y-16">
-            {programs.map((program, index) => {
-              const Icon = program.icon;
-              const isEven = index % 2 === 0;
-              
-              return (
-                <div key={program.id} className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${!isEven ? 'lg:grid-flow-col-dense' : ''}`}>
-                  {/* Content */}
-                  <div className={!isEven ? 'lg:col-start-2' : ''}>
-                    <div className="flex items-center mb-4">
-                      <Icon className="w-8 h-8 text-blue-600 mr-3" />
-                      <h3 className="text-2xl font-bold text-gray-900">{program.title}</h3>
+      {/* ─── Sticky Tab Bar ─── */}
+      <div className="sticky top-16 z-40 bg-white border-b border-gray-100 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 overflow-x-auto flex">
+          {programs.map((prog, i) => (
+            <button
+              key={prog.id}
+              onClick={() => setActive(i)}
+              className={`tab-btn flex items-center gap-2 ${active === i ? 'active' : ''}`}
+            >
+              <span>{prog.emoji}</span>
+              <span className="hidden md:inline">{prog.title.split(' ').slice(0, 2).join(' ')}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* ─── Program Detail ─── */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            {/* Left: Content */}
+            <div key={active}>
+              <Reveal>
+                <div className="text-5xl mb-4">{p.emoji}</div>
+                <p className="text-xs font-bold tracking-widest text-[#0072CE] uppercase mb-2">{p.tagline}</p>
+                <h2 className="text-4xl font-black text-gray-900 mb-6">{p.title}</h2>
+                <p className="text-gray-500 leading-relaxed text-lg mb-8">{p.description}</p>
+
+                {/* Stats row */}
+                <div className="flex flex-wrap gap-6 mb-8 pb-8 border-b border-gray-100">
+                  {[
+                    { val: p.stats.countries, label: 'Countries' },
+                    { val: p.stats.people, label: 'Beneficiaries' },
+                    { val: p.stats.funding, label: 'Funding' },
+                  ].map((s) => (
+                    <div key={s.label}>
+                      <div className="text-2xl font-black" style={{ color: '#0072CE' }}>{s.val}</div>
+                      <div className="text-xs text-gray-400 font-medium uppercase tracking-wide">{s.label}</div>
                     </div>
-                    <p className="text-lg text-gray-700 mb-6">{program.longDescription}</p>
-                    
-                    {/* Impact Stats */}
-                    <div className="grid grid-cols-2 gap-4 mb-6">
-                      <div className="text-center p-4 bg-blue-50 rounded-lg">
-                        <div className="text-2xl font-bold text-blue-600">{program.impact.countries}</div>
-                        <div className="text-sm text-gray-600">Countries</div>
-                      </div>
-                      <div className="text-center p-4 bg-blue-50 rounded-lg">
-                        <div className="text-2xl font-bold text-blue-600">{program.impact.entrepreneurs}</div>
-                        <div className="text-sm text-gray-600">Entrepreneurs</div>
-                      </div>
-                    </div>
-                    
-                    <Button asChild className="unseaf-btn">
-                      <Link to="/grants">
-                        Learn More <ArrowRight className="ml-2 w-4 h-4" />
-                      </Link>
-                    </Button>
-                  </div>
-                  
-                  {/* Visual */}
-                  <div className={!isEven ? 'lg:col-start-1 lg:row-start-1' : ''}>
-                    <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-8 text-white">
-                      <Icon className="w-16 h-16 mb-6" />
-                      <h4 className="text-xl font-semibold mb-4">Key Features</h4>
-                      <ul className="space-y-2">
-                        {program.keyFeatures.slice(0, 4).map((feature, idx) => (
-                          <li key={idx} className="flex items-start space-x-2">
-                            <div className="w-2 h-2 bg-white rounded-full mt-2 flex-shrink-0"></div>
-                            <span className="text-sm">{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
+                  ))}
                 </div>
-              );
-            })}
+
+                <p className="text-xs text-gray-400 uppercase font-bold tracking-widest mb-8">
+                  Partners: <span className="text-gray-600 normal-case font-normal tracking-normal">{p.partners}</span>
+                </p>
+
+                <div className="flex gap-4">
+                  <Link
+                    to="/grants"
+                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full font-bold text-sm text-white hover:scale-105 transition-all"
+                    style={{ background: '#0072CE' }}
+                  >
+                    Apply for Support <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full font-bold text-sm border-2 border-[#0072CE] text-[#0072CE] hover:bg-[#0072CE] hover:text-white transition-all"
+                  >
+                    Partner With Us
+                  </Link>
+                </div>
+              </Reveal>
+            </div>
+
+            {/* Right: Visual card */}
+            <div className="space-y-6" key={`right-${active}`}>
+              <Reveal delay={100}>
+                <div
+                  className="rounded-2xl p-8 text-white"
+                  style={{ background: 'linear-gradient(135deg, #0072CE, #4A90E2)' }}
+                >
+                  <h4 className="font-black text-lg mb-5">Key Features</h4>
+                  <ul className="space-y-3">
+                    {p.features.map((f, i) => (
+                      <li key={i} className="flex items-start gap-3 text-sm text-white/85">
+                        <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0 text-white/60" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+
+              <Reveal delay={200}>
+                <div className="rounded-2xl p-8 bg-gray-50 border border-gray-100">
+                  <span className="text-xs font-bold tracking-widest text-[#0072CE] uppercase mb-3 block">Spotlight</span>
+                  <h4 className="font-black text-gray-900 text-lg mb-3">{p.highlight.label}</h4>
+                  <p className="text-gray-500 text-sm leading-relaxed">{p.highlight.result}</p>
+                </div>
+              </Reveal>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Call to Action */}
-      <section className="unseaf-section unseaf-bg-light">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-6 text-gray-900">Ready to Get Involved?</h2>
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-            Whether you're an entrepreneur seeking support, a partner organization, or an investor 
-            interested in sustainable development, we have programs designed to create impact.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="unseaf-btn text-lg px-8 py-4">
-              <Link to="/grants">Apply for Support</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="unseaf-btn-outline text-lg px-8 py-4">
-              <Link to="/contact">Partner With Us</Link>
-            </Button>
-          </div>
+      {/* ─── CTA ─── */}
+      <section className="py-20" style={{ background: '#f0f7ff' }}>
+        <div className="max-w-2xl mx-auto px-6 text-center">
+          <Reveal>
+            <h2 className="text-3xl font-black text-gray-900 mb-4">Ready to Get Involved?</h2>
+            <p className="text-gray-500 mb-8">
+              UNGDF has programs designed for governments, development institutions, impact investors, and community organizations.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                to="/grants"
+                className="px-8 py-4 rounded-full font-bold text-white hover:scale-105 transition-all"
+                style={{ background: '#0072CE' }}
+              >
+                Explore Funding
+              </Link>
+              <Link
+                to="/contact"
+                className="px-8 py-4 rounded-full font-bold border-2 border-[#0072CE] text-[#0072CE] hover:bg-[#0072CE] hover:text-white transition-all"
+              >
+                Contact Our Team
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>
@@ -304,4 +269,3 @@ const Programs = () => {
 };
 
 export default Programs;
-

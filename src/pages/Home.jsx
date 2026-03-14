@@ -1,200 +1,305 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Users, Globe, TrendingUp, Heart, Target, Zap } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { ArrowRight, ChevronDown } from 'lucide-react';
+import Reveal from '@/components/Reveal';
+import { useInView } from '@/hooks/useInView';
+import { useCountUp } from '@/hooks/useCountUp';
+
+/* ─── Count-up stat widget ─── */
+const Stat = ({ value, suffix, label, delay = 0 }) => {
+  const [ref, inView] = useInView();
+  const count = useCountUp(value, 2200, inView);
+  return (
+    <div ref={ref} className="text-center" style={{ transitionDelay: `${delay}ms` }}>
+      <div className="stat-num mb-2">
+        {count}{suffix}
+      </div>
+      <div className="text-sm font-medium text-gray-500 tracking-wide uppercase">{label}</div>
+    </div>
+  );
+};
+
+const news = [
+  {
+    date: 'May 15, 2025',
+    title: 'UNGDF Launches $120M Resilience Fund for Climate-Vulnerable Nations',
+    excerpt: 'A landmark financing facility to support climate adaptation across 20 developing countries.',
+    tag: 'Finance',
+    slug: 'blended-finance-success',
+  },
+  {
+    date: 'April 8, 2025',
+    title: 'Expanding Digital Access: UNGDF Partners with ITU on Connectivity Initiative',
+    excerpt: 'Bridging the digital divide in landlocked developing nations with ITU.',
+    tag: 'Technology',
+    slug: 'landlocked-countries-initiative',
+  },
+  {
+    date: 'November 30, 2024',
+    title: 'UNGDF and African Development Bank Sign MOU for Sub-Saharan Programs',
+    excerpt: 'A strategic partnership to co-finance sustainable development across Sub-Saharan Africa.',
+    tag: 'Partnership',
+    slug: 'technology-for-good',
+  },
+];
+
+const programs = [
+  {
+    icon: '🌍',
+    title: 'Climate & Resilience Finance',
+    desc: 'Mobilizing climate-focused capital to protect vulnerable communities from environmental and economic shocks.',
+  },
+  {
+    icon: '👩‍💼',
+    title: 'Inclusive Economic Growth',
+    desc: 'Expanding access to markets, finance, and opportunity for women, youth, and marginalized communities.',
+  },
+  {
+    icon: '⚡',
+    title: 'Digital Development & Innovation',
+    desc: 'Supporting digital transformation and innovation ecosystems that drive economic opportunity in emerging markets.',
+  },
+];
 
 const Home = () => {
-  const stats = [
-    { number: '50+', label: 'Countries Served', icon: Globe },
-    { number: '10,000+', label: 'Entrepreneurs Supported', icon: Users },
-    { number: '$90M+', label: 'Funding Mobilized', icon: TrendingUp },
-    { number: '25+', label: 'UN Partnerships', icon: Heart },
-  ];
-
-  const programs = [
-    {
-      title: 'Crisis Response & Recovery',
-      description: 'Rapid deployment of enterprise support in emergency situations, helping communities rebuild through entrepreneurship.',
-      icon: Target,
-      image: '/assets/officials/guterres_kazakhstan_launch.jpg'
-    },
-    {
-      title: 'Women\'s Economic Empowerment',
-      description: 'Gender-focused enterprise development initiatives that create lasting economic opportunities for women worldwide.',
-      icon: Users,
-      image: '/assets/officials/maternal_health_partnership.jpg'
-    },
-    {
-      title: 'Youth Innovation',
-      description: 'Supporting young entrepreneurs in developing digital and technical skills for tomorrow\'s economy.',
-      icon: Zap,
-      image: '/assets/officials/unicef_ghana_startup_lab.jpg'
-    },
-  ];
-
-  const recentNews = [
-    {
-      title: 'Innovative Financing for Sustainable Development: Blended Finance Success',
-      excerpt: 'UNSEAF celebrates the groundbreaking $90 million partnership between CAF, UNDP, and UNFPA...',
-      date: 'May 15, 2025',
-      slug: 'blended-finance-success'
-    },
-    {
-      title: 'Connecting the Unconnected: Supporting Landlocked Developing Countries',
-      excerpt: 'UNSEAF proudly supports UNDP\'s comprehensive initiative to boost micro, small, and medium enterprises...',
-      date: 'April 8, 2025',
-      slug: 'landlocked-countries-initiative'
-    },
-    {
-      title: 'Technology for Good: Investing in Emerging Markets Innovation',
-      excerpt: 'UNSEAF proudly partners with UNICEF\'s Venture Fund in identifying and supporting technologies...',
-      date: 'November 30, 2024',
-      slug: 'technology-for-good'
-    },
-  ];
-
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="unseaf-hero min-h-screen flex items-center justify-center text-white relative">
-        <div className="absolute inset-0 bg-black bg-opacity-40"></div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="unseaf-hero-title mb-6 fade-in">
-            Accelerating Sustainable Enterprises for Global Impact
+      {/* ═══════════════════════════════════════
+          HERO
+      ═══════════════════════════════════════ */}
+      <section
+        className="relative min-h-screen flex flex-col items-center justify-center text-white overflow-hidden"
+        style={{ background: 'linear-gradient(135deg, #001426 0%, #00336b 60%, #0052a3 100%)' }}
+      >
+        {/* Floating shapes */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div
+            className="float-1 absolute rounded-full opacity-10"
+            style={{
+              width: '600px', height: '600px',
+              background: 'radial-gradient(circle, #4A90E2, transparent)',
+              top: '-150px', right: '-100px',
+            }}
+          />
+          <div
+            className="float-2 absolute rounded-full opacity-8"
+            style={{
+              width: '400px', height: '400px',
+              background: 'radial-gradient(circle, #0072CE, transparent)',
+              bottom: '-80px', left: '-80px',
+            }}
+          />
+          <div
+            className="float-3 absolute rounded-full opacity-6"
+            style={{
+              width: '280px', height: '280px',
+              background: 'radial-gradient(circle, #4A90E2, transparent)',
+              top: '40%', left: '20%',
+            }}
+          />
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
+          <div className="hero-animate-1">
+            <span
+              className="pill text-white/70 border border-white/20 mb-8 inline-block"
+              style={{ background: 'rgba(255,255,255,0.08)' }}
+            >
+              United Nations Global Development Fund
+            </span>
+          </div>
+
+          <h1
+            className="hero-animate-2 font-black leading-none mb-6"
+            style={{ fontSize: 'clamp(2.8rem, 7vw, 5.5rem)' }}
+          >
+            Building{' '}
+            <span style={{ color: '#4A90E2' }}>Resilient</span>
+            <br />
+            Futures Worldwide
           </h1>
-          <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto fade-in opacity-90">
-            Bridging humanitarian response with long-term enterprise acceleration through
-            strategic partnerships with UN agencies and innovative financing mechanisms.
+
+          <p className="hero-animate-3 text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed">
+            Connecting governments, communities, and international partners to drive
+            lasting prosperity in the world's most vulnerable regions.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center fade-in">
-            <Button asChild size="lg" className="unseaf-btn text-lg px-8 py-4">
-              <Link to="/programs">
-                Explore Our Programs <ArrowRight className="ml-2 w-5 h-5" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="unseaf-btn-outline text-lg px-8 py-4 border-white text-white hover:bg-white hover:text-blue-600">
-              <Link to="/about">Learn About UNSEAF</Link>
-            </Button>
+
+          <div className="hero-animate-4 flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              to="/programs"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-base transition-all hover:scale-105 hover:shadow-xl"
+              style={{ background: '#0072CE', color: 'white' }}
+            >
+              Explore Our Work <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/grants"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-base border-2 border-white/40 text-white hover:bg-white hover:text-[#0052a3] transition-all hover:scale-105"
+            >
+              Apply for Funding
+            </Link>
+          </div>
+        </div>
+
+        {/* Scroll cue */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-cue text-white/40 flex flex-col items-center gap-2">
+          <span className="text-xs tracking-widest uppercase">Scroll</span>
+          <ChevronDown className="w-5 h-5" />
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          IMPACT NUMBERS
+      ═══════════════════════════════════════ */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <Reveal className="text-center mb-14">
+            <span className="text-xs font-bold tracking-widest text-[#0072CE] uppercase">Global Impact</span>
+            <h2 className="text-4xl font-black text-gray-900 mt-2">Numbers That Matter</h2>
+          </Reveal>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-4xl mx-auto">
+            <Stat value={50}  suffix="+"  label="Countries Served"      delay={0}   />
+            <Stat value={10000} suffix="+" label="Beneficiaries Reached" delay={100} />
+            <Stat value={90}  suffix="M+" label="Funding Mobilized (USD)" delay={200} />
+            <Stat value={25}  suffix="+"  label="UN Partnerships"        delay={300} />
           </div>
         </div>
       </section>
 
-      {/* Impact Statistics */}
-      <section className="unseaf-section bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="unseaf-section-title mb-4">Our Global Impact</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Through strategic partnerships and innovative approaches, we're creating lasting change
-              in communities worldwide.
+      {/* ═══════════════════════════════════════
+          WHAT WE DO
+      ═══════════════════════════════════════ */}
+      <section className="py-24" style={{ background: '#f0f7ff' }}>
+        <div className="max-w-7xl mx-auto px-6">
+          <Reveal className="max-w-2xl mb-14">
+            <span className="text-xs font-bold tracking-widest text-[#0072CE] uppercase">Core Programs</span>
+            <h2 className="text-4xl font-black text-gray-900 mt-2 mb-4">What We Do</h2>
+            <p className="text-gray-500 text-lg">
+              Three focus areas engineered for maximum, lasting impact in fragile and developing economies.
             </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {stats.map((stat, index) => {
-              const Icon = stat.icon;
-              return (
-                <div key={index} className="impact-stat unseaf-card bg-white rounded-lg shadow-lg">
-                  <Icon className="w-12 h-12 text-blue-600 mx-auto mb-4" />
-                  <span className="impact-number">{stat.number}</span>
-                  <span className="impact-label">{stat.label}</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+          </Reveal>
 
-      {/* Featured Programs */}
-      <section className="unseaf-section unseaf-bg-light">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="unseaf-section-title mb-4">Our Core Programs</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              We focus on three key areas that create maximum impact for entrepreneurs
-              in crisis-affected and vulnerable communities.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {programs.map((program, index) => {
-              const Icon = program.icon;
-              return (
-                <div key={index} className="unseaf-card bg-white rounded-lg shadow-lg overflow-hidden">
-                  <div className="h-48 bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
-                    <Icon className="w-16 h-16 text-white" />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-semibold mb-3 text-gray-900">{program.title}</h3>
-                    <p className="text-gray-600 mb-4">{program.description}</p>
-                    <Button asChild variant="outline" className="unseaf-btn-outline">
-                      <Link to="/programs">Learn More</Link>
-                    </Button>
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {programs.map((p, i) => (
+              <Reveal key={i} delay={i * 120} className="card-lift bg-white rounded-2xl overflow-hidden shadow-sm">
+                <div className="h-2" style={{ background: '#0072CE' }} />
+                <div className="p-8">
+                  <div className="text-4xl mb-5">{p.icon}</div>
+                  <h3 className="text-xl font-black text-gray-900 mb-3">{p.title}</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed mb-6">{p.desc}</p>
+                  <Link
+                    to="/programs"
+                    className="inline-flex items-center gap-1 text-sm font-bold text-[#0072CE] hover:gap-2 transition-all"
+                  >
+                    Learn more <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Recent News */}
-      <section className="unseaf-section bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center mb-12">
-            <div>
-              <h2 className="unseaf-section-title mb-4">Latest News</h2>
-              <p className="text-xl text-gray-600">
-                Stay updated with our latest partnerships, initiatives, and impact stories.
-              </p>
-            </div>
-            <Button asChild variant="outline" className="unseaf-btn-outline hidden md:block">
-              <Link to="/blog">View All News</Link>
-            </Button>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {recentNews.map((article, index) => (
-              <article key={index} className="blog-card bg-white">
-                <div className="h-48 bg-gradient-to-br from-blue-500 to-blue-600"></div>
-                <div className="p-6">
-                  <div className="text-sm text-gray-500 mb-2">{article.date}</div>
-                  <h3 className="text-lg font-semibold mb-3 text-gray-900 line-clamp-2">
-                    {article.title}
-                  </h3>
-                  <p className="text-gray-600 mb-4 line-clamp-3">{article.excerpt}</p>
-                  <Button asChild variant="ghost" className="p-0 h-auto text-blue-600 hover:text-blue-800">
-                    <Link to={`/blog/${article.slug}`}>
-                      Read More <ArrowRight className="ml-1 w-4 h-4" />
-                    </Link>
-                  </Button>
-                </div>
-              </article>
+              </Reveal>
             ))}
           </div>
-          <div className="text-center mt-8 md:hidden">
-            <Button asChild variant="outline" className="unseaf-btn-outline">
-              <Link to="/blog">View All News</Link>
-            </Button>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          MISSION STATEMENT BAND
+      ═══════════════════════════════════════ */}
+      <section
+        className="py-28 text-white text-center"
+        style={{ background: 'linear-gradient(135deg, #003d8a 0%, #0072CE 100%)' }}
+      >
+        <div className="max-w-4xl mx-auto px-6">
+          <Reveal>
+            <p
+              className="font-black leading-tight"
+              style={{ fontSize: 'clamp(1.6rem, 4vw, 3rem)' }}
+            >
+              "We bridge the gap between{' '}
+              <span style={{ color: '#9DC3F0' }}>emergency response</span> and{' '}
+              <span style={{ color: '#9DC3F0' }}>lasting economic development</span>."
+            </p>
+            <p className="text-white/55 mt-6 text-lg">
+              — Founded 1998 · The Hague, Netherlands
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          LATEST FROM THE FIELD
+      ═══════════════════════════════════════ */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <Reveal className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-14 gap-4">
+            <div>
+              <span className="text-xs font-bold tracking-widest text-[#0072CE] uppercase">News & Updates</span>
+              <h2 className="text-4xl font-black text-gray-900 mt-2">From the Field</h2>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {news.map((item, i) => (
+              <Reveal key={i} delay={i * 120}>
+                <article className="group h-full flex flex-col border border-gray-100 rounded-2xl overflow-hidden hover:border-[#0072CE]/30 hover:shadow-lg transition-all duration-300">
+                  <div
+                    className="h-1.5"
+                    style={{ background: i === 0 ? '#0072CE' : i === 1 ? '#4A90E2' : '#005A9F' }}
+                  />
+                  <div className="p-7 flex flex-col flex-1">
+                    <div className="flex items-center justify-between mb-4">
+                      <span
+                        className="pill text-white text-[10px]"
+                        style={{ background: '#0072CE' }}
+                      >
+                        {item.tag}
+                      </span>
+                      <span className="text-xs text-gray-400">{item.date}</span>
+                    </div>
+                    <h3 className="text-base font-bold text-gray-900 mb-3 leading-snug group-hover:text-[#0072CE] transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-gray-500 flex-1 leading-relaxed mb-5">{item.excerpt}</p>
+                    <span className="inline-flex items-center gap-1 text-sm font-bold text-[#0072CE]/50 cursor-default select-none">
+                      Read more <ArrowRight className="w-4 h-4" />
+                    </span>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Call to Action */}
-      <section className="unseaf-section unseaf-gradient text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Ready to Make an Impact?
-          </h2>
-          <p className="text-xl mb-8 max-w-3xl mx-auto opacity-90">
-            Whether you're an entrepreneur seeking support, a partner organization,
-            or an investor interested in sustainable development, we'd love to hear from you.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" variant="secondary" className="bg-white text-blue-600 hover:bg-gray-100 text-lg px-8 py-4">
-              <Link to="/grants">Apply for Grants</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600 text-lg px-8 py-4">
-              <Link to="/contact">Partner With Us</Link>
-            </Button>
-          </div>
+      {/* ═══════════════════════════════════════
+          CALL TO ACTION
+      ═══════════════════════════════════════ */}
+      <section className="py-24" style={{ background: '#f0f7ff' }}>
+        <div className="max-w-3xl mx-auto px-6 text-center">
+          <Reveal>
+            <h2 className="text-4xl font-black text-gray-900 mb-5">
+              Ready to Create Impact?
+            </h2>
+            <p className="text-gray-500 text-lg mb-10">
+              Whether you're seeking funding, looking to partner, or ready to join our team —
+              let's build something that lasts.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                to="/grants"
+                className="px-8 py-4 rounded-full font-bold text-white hover:scale-105 transition-all hover:shadow-xl"
+                style={{ background: '#0072CE' }}
+              >
+                Apply for Grants
+              </Link>
+              <Link
+                to="/contact"
+                className="px-8 py-4 rounded-full font-bold border-2 border-[#0072CE] text-[#0072CE] hover:bg-[#0072CE] hover:text-white transition-all"
+              >
+                Partner With Us
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>
@@ -202,4 +307,3 @@ const Home = () => {
 };
 
 export default Home;
-

@@ -120,29 +120,29 @@
 }
 
 
-/* UNSEAF Custom Styles */
+/* UNGDF Utility Styles */
 :root {
-  --unseaf-blue: #0072CE;
-  --unseaf-light-blue: #4A90E2;
-  --unseaf-dark-blue: #005A9F;
-  --unseaf-gray: #F8F9FA;
+  --ungdf-blue: #0072CE;
+  --ungdf-light-blue: #4A90E2;
+  --ungdf-dark-blue: #005A9F;
+  --ungdf-gray: #F8F9FA;
 }
 
 .unseaf-primary {
-  background-color: var(--unseaf-blue);
+  background-color: var(--ungdf-blue);
   color: white;
 }
 
 .unseaf-primary:hover {
-  background-color: var(--unseaf-dark-blue);
+  background-color: var(--ungdf-dark-blue);
 }
 
 .unseaf-gradient {
-  background: linear-gradient(135deg, var(--unseaf-blue) 0%, var(--unseaf-light-blue) 100%);
+  background: linear-gradient(135deg, var(--ungdf-blue) 0%, var(--ungdf-light-blue) 100%);
 }
 
 .unseaf-hero {
-  background: linear-gradient(rgba(0, 114, 206, 0.9), rgba(74, 144, 226, 0.9)), url('/src/assets/UNSEAF_Facebook_Banner.png');
+  background: linear-gradient(rgba(0, 114, 206, 0.9), rgba(74, 144, 226, 0.9)), url('/assets/ungdf-hero.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -162,18 +162,18 @@
 }
 
 .unseaf-text-gradient {
-  background: linear-gradient(135deg, var(--unseaf-blue), var(--unseaf-light-blue));
+  background: linear-gradient(135deg, var(--ungdf-blue), var(--ungdf-light-blue));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .unseaf-border {
-  border-color: var(--unseaf-blue);
+  border-color: var(--ungdf-blue);
 }
 
 .unseaf-bg-light {
-  background-color: var(--unseaf-gray);
+  background-color: var(--ungdf-gray);
 }
 
 /* Animation classes */
@@ -248,7 +248,7 @@
 .impact-number {
   font-size: 3rem;
   font-weight: 700;
-  color: var(--unseaf-blue);
+  color: var(--ungdf-blue);
   display: block;
 }
 
@@ -271,7 +271,7 @@
   height: 2px;
   bottom: -5px;
   left: 0;
-  background-color: var(--unseaf-blue);
+  background-color: var(--ungdf-blue);
   transition: width 0.3s ease;
 }
 
@@ -289,14 +289,14 @@
 }
 
 .unseaf-form-input:focus {
-  border-color: var(--unseaf-blue);
+  border-color: var(--ungdf-blue);
   outline: none;
   box-shadow: 0 0 0 3px rgba(0, 114, 206, 0.1);
 }
 
 /* Button styling */
 .unseaf-btn {
-  background-color: var(--unseaf-blue);
+  background-color: var(--ungdf-blue);
   color: white;
   padding: 12px 24px;
   border-radius: 8px;
@@ -307,15 +307,15 @@
 }
 
 .unseaf-btn:hover {
-  background-color: var(--unseaf-dark-blue);
+  background-color: var(--ungdf-dark-blue);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 114, 206, 0.3);
 }
 
 .unseaf-btn-outline {
   background-color: transparent;
-  color: var(--unseaf-blue);
-  border: 2px solid var(--unseaf-blue);
+  color: var(--ungdf-blue);
+  border: 2px solid var(--ungdf-blue);
   padding: 10px 22px;
   border-radius: 8px;
   font-weight: 600;
@@ -324,7 +324,7 @@
 }
 
 .unseaf-btn-outline:hover {
-  background-color: var(--unseaf-blue);
+  background-color: var(--ungdf-blue);
   color: white;
   transform: translateY(-2px);
 }

@@ -1,93 +1,129 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Globe, Users, Target, DollarSign, FileText, Briefcase, Mail } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
-  const navigation = [
-    { name: 'Home', href: '/', icon: Globe },
-    { name: 'About', href: '/about', icon: Users },
-    { name: 'Programs', href: '/programs', icon: Target },
-    { name: 'Grants', href: '/grants', icon: DollarSign },
-    { name: 'Blog', href: '/blog', icon: FileText },
-    { name: 'Careers', href: '/careers', icon: Briefcase },
-    { name: 'Contact', href: '/contact', icon: Mail },
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Close mobile menu on route change
+  useEffect(() => setMenuOpen(false), [location.pathname]);
+
+  const isHome = location.pathname === '/';
+  const transparent = isHome && !scrolled;
+
+  const links = [
+    { label: 'About', to: '/about' },
+    { label: 'Our Work', to: '/programs' },
+    { label: 'Impact', to: '/grants' },
+    { label: 'Careers', to: '/careers' },
   ];
 
-  const isActive = (path) => location.pathname === path;
-
   return (
-    <nav className="bg-white shadow-lg sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          {/* Logo */}
-          <div className="flex items-center">
-            <Link to="/" className="flex items-center space-x-3">
-              <div className="w-10 h-10 unseaf-gradient rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">U</span>
-              </div>
-              <div className="hidden sm:block">
-                <span className="text-xl font-bold text-gray-900">UNSEAF</span>
-                <p className="text-xs text-gray-600">UN Sustainable Enterprise Accelerator Fund</p>
-              </div>
-            </Link>
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${
+        transparent ? 'nav-glass py-5' : 'nav-solid py-3'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        {/* Logo */}
+        <Link to="/" className="flex items-center gap-2 group">
+          <div
+            className="w-8 h-8 rounded-lg flex items-center justify-center font-black text-white text-sm flex-shrink-0"
+            style={{ background: transparent ? 'rgba(255,255,255,0.25)' : '#0072CE' }}
+          >
+            U
           </div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navigation.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  className={`nav-link flex items-center space-x-1 px-3 py-2 text-sm font-medium transition-colors ${isActive(item.href)
-                    ? 'text-blue-600'
-                    : 'text-gray-700 hover:text-blue-600'
-                    }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span>{item.name}</span>
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="md:hidden flex items-center">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-700 hover:text-blue-600 focus:outline-none focus:text-blue-600"
+          <div className="flex flex-col leading-none">
+            <span
+              className={`font-black text-lg tracking-tight transition-colors ${
+                transparent ? 'text-white' : 'text-[#0072CE]'
+              }`}
             >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+              UNGDF
+            </span>
+            <span
+              className={`text-[10px] font-medium tracking-wide transition-colors ${
+                transparent ? 'text-white/60' : 'text-gray-400'
+              }`}
+            >
+              UN Global Development Fund
+            </span>
           </div>
+        </Link>
+
+        {/* Desktop Links */}
+        <div className="hidden md:flex items-center gap-8">
+          {links.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className={`text-sm font-semibold transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:bg-current after:transition-all after:duration-300 ${
+                location.pathname === link.to
+                  ? `after:w-full ${transparent ? 'text-white' : 'text-[#0072CE]'}`
+                  : `after:w-0 hover:after:w-full ${
+                      transparent
+                        ? 'text-white/75 hover:text-white'
+                        : 'text-gray-500 hover:text-[#0072CE]'
+                    }`
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+
+          <Link
+            to="/contact"
+            className={`px-5 py-2 rounded-full text-sm font-bold transition-all duration-300 ${
+              transparent
+                ? 'bg-white text-[#0072CE] hover:bg-blue-50 hover:scale-105'
+                : 'bg-[#0072CE] text-white hover:bg-[#005A9F] hover:scale-105'
+            }`}
+          >
+            Connect
+          </Link>
         </div>
+
+        {/* Mobile Button */}
+        <button
+          className={`md:hidden transition-colors ${transparent ? 'text-white' : 'text-gray-700'}`}
+          onClick={() => setMenuOpen((o) => !o)}
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
       </div>
 
-      {/* Mobile Navigation */}
-      {isOpen && (
-        <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
-            {navigation.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  className={`flex items-center space-x-3 px-3 py-2 text-base font-medium transition-colors ${isActive(item.href)
-                    ? 'text-blue-600 bg-blue-50'
-                    : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50'
-                    }`}
-                  onClick={() => setIsOpen(false)}
-                >
-                  <Icon className="w-5 h-5" />
-                  <span>{item.name}</span>
-                </Link>
-              );
-            })}
+      {/* Mobile Menu */}
+      {menuOpen && (
+        <div className="md:hidden bg-white border-t border-gray-100 shadow-xl">
+          <div className="px-6 py-5 space-y-4">
+            {links.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={`block text-base font-semibold transition-colors ${
+                  location.pathname === link.to
+                    ? 'text-[#0072CE]'
+                    : 'text-gray-700 hover:text-[#0072CE]'
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              to="/contact"
+              className="block text-center px-5 py-3 bg-[#0072CE] text-white rounded-full font-bold text-sm hover:bg-[#005A9F] transition-colors"
+            >
+              Connect With Us
+            </Link>
           </div>
         </div>
       )}
@@ -96,4 +132,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

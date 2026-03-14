@@ -1,350 +1,243 @@
 import React, { useState } from 'react';
 import { MapPin, Mail, Phone, Clock, Send, CheckCircle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import Reveal from '@/components/Reveal';
+
+const inquiryTypes = [
+  { value: 'general', label: 'General Inquiry' },
+  { value: 'partnership', label: 'Partnership Opportunities' },
+  { value: 'grants', label: 'Grant Applications' },
+  { value: 'media', label: 'Media & Press' },
+  { value: 'careers', label: 'Career Opportunities' },
+];
+
+const faqs = [
+  {
+    q: 'How can I apply for UNGDF grants?',
+    a: 'Grant applications are processed through our online portal. Visit our Grants & Impact page to learn about eligibility criteria and application procedures for each grant category.',
+  },
+  {
+    q: 'What types of partnerships does UNGDF seek?',
+    a: 'We partner with UN agencies, development banks, governments, NGOs, and private sector organizations that share our commitment to sustainable enterprise development in crisis-affected and vulnerable communities.',
+  },
+  {
+    q: 'Does UNGDF operate in all countries?',
+    a: 'UNGDF currently operates in 50+ countries, primarily focusing on crisis-affected and vulnerable communities. Geographic focus is determined by partnership opportunities and community needs.',
+  },
+  {
+    q: 'How long does the application review take?',
+    a: 'Initial reviews typically take 2–3 weeks. The complete process, including due diligence and approval, can take 6–12 weeks depending on the complexity and size of the initiative.',
+  },
+];
 
 const Contact = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    organization: '',
-    subject: '',
-    message: '',
-    inquiryType: 'general'
+    name: '', email: '', organization: '', inquiryType: 'general', message: '',
   });
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // In a real application, this would send the form data to a server
-    console.log('Form submitted:', formData);
-    setIsSubmitted(true);
-    setTimeout(() => setIsSubmitted(false), 5000);
+    setSubmitted(true);
+    setTimeout(() => setSubmitted(false), 6000);
+    setFormData({ name: '', email: '', organization: '', inquiryType: 'general', message: '' });
   };
-
-  const inquiryTypes = [
-    { value: 'general', label: 'General Inquiry' },
-    { value: 'partnership', label: 'Partnership Opportunities' },
-    { value: 'grants', label: 'Grant Applications' },
-    { value: 'media', label: 'Media & Press' },
-    { value: 'careers', label: 'Career Opportunities' }
-  ];
-
-  const officeHours = [
-    { day: 'Monday - Friday', hours: '9:00 AM - 6:00 PM CET' },
-    { day: 'Saturday', hours: '10:00 AM - 2:00 PM CET' },
-    { day: 'Sunday', hours: 'Closed' }
-  ];
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="unseaf-gradient text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">Contact Us</h1>
-            <p className="text-xl md:text-2xl max-w-4xl mx-auto opacity-90">
-              Ready to make an impact? Get in touch with our team to explore partnership 
-              opportunities, apply for grants, or learn more about our programs.
+      {/* ─── Hero ─── */}
+      <section
+        className="pt-32 pb-20 text-white text-center"
+        style={{ background: 'linear-gradient(135deg, #001426 0%, #003d8a 100%)' }}
+      >
+        <div className="max-w-3xl mx-auto px-6">
+          <Reveal>
+            <span className="text-xs font-bold tracking-widest text-white/40 uppercase">Get In Touch</span>
+            <h1 className="text-5xl md:text-6xl font-black mt-3 mb-5">
+              Let's Build<br />Together
+            </h1>
+            <p className="text-white/60 text-lg">
+              Whether you're seeking funding, exploring a partnership, or just want to learn more —
+              our team is ready to listen.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Contact Information & Form */}
-      <section className="unseaf-section bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Contact Information */}
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">Get in Touch</h2>
-              
-              {/* Office Address */}
-              <div className="mb-8">
-                <div className="flex items-start space-x-4 mb-4">
-                  <MapPin className="w-6 h-6 text-blue-600 mt-1 flex-shrink-0" />
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">Geneva Headquarters</h3>
-                    <p className="text-gray-700">
-                      UNSEAF – United Nations Sustainable Enterprise Accelerator Fund<br />
-                      Chemin Camille‑Vidart 12<br />
-                      1209 Geneva, Switzerland<br />
-                      (Petit‑Saconnex)
-                    </p>
-                  </div>
-                </div>
-              </div>
+      {/* ─── Contact + Form ─── */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
 
-              {/* Contact Details */}
-              <div className="space-y-4 mb-8">
-                <div className="flex items-center space-x-4">
-                  <Mail className="w-6 h-6 text-blue-600" />
-                  <div>
-                    <p className="font-semibold text-gray-900">Email</p>
-                    <a href="mailto:info@unseaf.org" className="text-blue-600 hover:text-blue-800">
-                      info@unseaf.org
-                    </a>
-                  </div>
-                </div>
-                
-                <div className="flex items-center space-x-4">
-                  <Phone className="w-6 h-6 text-blue-600" />
-                  <div>
-                    <p className="font-semibold text-gray-900">Phone</p>
-                    <p className="text-gray-700">+41 22 XXX XXXX</p>
-                  </div>
-                </div>
-              </div>
+            {/* Left — Contact Info (2/5) */}
+            <div className="lg:col-span-2 space-y-8">
+              <Reveal>
+                <h2 className="text-2xl font-black text-gray-900 mb-6">Reach Us</h2>
 
-              {/* Office Hours */}
-              <div className="mb-8">
-                <div className="flex items-start space-x-4">
-                  <Clock className="w-6 h-6 text-blue-600 mt-1 flex-shrink-0" />
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-3">Office Hours</h3>
-                    <div className="space-y-2">
-                      {officeHours.map((schedule, index) => (
-                        <div key={index} className="flex justify-between">
-                          <span className="text-gray-700">{schedule.day}</span>
-                          <span className="text-gray-900 font-medium">{schedule.hours}</span>
-                        </div>
-                      ))}
+                {/* Info cards */}
+                <div className="space-y-4">
+                  <div className="flex items-start gap-4 p-5 rounded-2xl bg-gray-50">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: '#EBF5FF' }}>
+                      <MapPin className="w-5 h-5" style={{ color: '#0072CE' }} />
+                    </div>
+                    <div>
+                      <p className="font-bold text-gray-900 text-sm mb-1">The Hague Headquarters</p>
+                      <p className="text-gray-500 text-sm leading-relaxed">
+                        Lange Voorhout 7<br />
+                        2514 EA The Hague<br />
+                        Netherlands
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4 p-5 rounded-2xl bg-gray-50">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: '#EBF5FF' }}>
+                      <Mail className="w-5 h-5" style={{ color: '#0072CE' }} />
+                    </div>
+                    <div>
+                      <p className="font-bold text-gray-900 text-sm mb-1">Email</p>
+                      <a href="mailto:info@ungdf.org" className="text-sm hover:underline" style={{ color: '#0072CE' }}>
+                        info@ungdf.org
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4 p-5 rounded-2xl bg-gray-50">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: '#EBF5FF' }}>
+                      <Clock className="w-5 h-5" style={{ color: '#0072CE' }} />
+                    </div>
+                    <div>
+                      <p className="font-bold text-gray-900 text-sm mb-1">Office Hours</p>
+                      <p className="text-gray-500 text-sm">Mon–Fri: 9:00 AM – 6:00 PM CET</p>
+                      <p className="text-gray-500 text-sm">Sat: 10:00 AM – 1:00 PM CET</p>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Quick Contact Options */}
-              <div className="bg-blue-50 p-6 rounded-lg">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Contact</h3>
-                <div className="space-y-3">
-                  <div>
-                    <p className="font-medium text-gray-900">Partnership Inquiries</p>
-                    <a href="mailto:partnerships@unseaf.org" className="text-blue-600 hover:text-blue-800">
-                      partnerships@unseaf.org
-                    </a>
-                  </div>
-                  <div>
-                    <p className="font-medium text-gray-900">Grant Applications</p>
-                    <a href="mailto:grants@unseaf.org" className="text-blue-600 hover:text-blue-800">
-                      grants@unseaf.org
-                    </a>
-                  </div>
-                  <div>
-                    <p className="font-medium text-gray-900">Media & Press</p>
-                    <a href="mailto:media@unseaf.org" className="text-blue-600 hover:text-blue-800">
-                      media@unseaf.org
-                    </a>
+                {/* Specialist contacts */}
+                <div
+                  className="rounded-2xl p-6 text-white"
+                  style={{ background: 'linear-gradient(135deg, #003d8a, #0072CE)' }}
+                >
+                  <h3 className="font-black text-sm mb-4">Specialist Contacts</h3>
+                  <div className="space-y-3">
+                    {[
+                      { label: 'Partnerships', email: 'partnerships@ungdf.org' },
+                      { label: 'Grant Applications', email: 'grants@ungdf.org' },
+                      { label: 'Media & Press', email: 'media@ungdf.org' },
+                    ].map((c) => (
+                      <div key={c.email}>
+                        <p className="text-white/50 text-xs font-bold uppercase tracking-widest">{c.label}</p>
+                        <a href={`mailto:${c.email}`} className="text-sm text-white/80 hover:text-white transition-colors">
+                          {c.email}
+                        </a>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              </div>
+              </Reveal>
             </div>
 
-            {/* Contact Form */}
-            <div>
-              <div className="bg-gray-50 p-8 rounded-lg">
-                <h2 className="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h2>
-                
-                {isSubmitted && (
-                  <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center space-x-3">
-                    <CheckCircle className="w-5 h-5 text-green-600" />
-                    <p className="text-green-800">Thank you! Your message has been sent successfully.</p>
-                  </div>
-                )}
+            {/* Right — Form (3/5) */}
+            <div className="lg:col-span-3">
+              <Reveal delay={150}>
+                <div className="bg-gray-50 rounded-2xl p-8 md:p-10">
+                  <h2 className="text-2xl font-black text-gray-900 mb-7">Send a Message</h2>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {submitted && (
+                    <div className="mb-6 p-4 rounded-xl flex items-center gap-3 text-sm font-medium" style={{ background: '#EBF5FF', color: '#0052a3' }}>
+                      <CheckCircle className="w-5 h-5 flex-shrink-0" />
+                      Thank you — we'll get back to you within 2 business days.
+                    </div>
+                  )}
+
+                  <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label className="block text-xs font-bold text-gray-600 uppercase tracking-wide mb-2">Full Name *</label>
+                        <input
+                          type="text" name="name" required
+                          value={formData.name} onChange={handleChange}
+                          placeholder="Your full name"
+                          className="form-field"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-gray-600 uppercase tracking-wide mb-2">Email *</label>
+                        <input
+                          type="email" name="email" required
+                          value={formData.email} onChange={handleChange}
+                          placeholder="your@email.com"
+                          className="form-field"
+                        />
+                      </div>
+                    </div>
+
                     <div>
-                      <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                        Full Name *
-                      </label>
+                      <label className="block text-xs font-bold text-gray-600 uppercase tracking-wide mb-2">Organization</label>
                       <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        required
-                        value={formData.name}
-                        onChange={handleChange}
-                        className="unseaf-form-input w-full"
-                        placeholder="Your full name"
+                        type="text" name="organization"
+                        value={formData.organization} onChange={handleChange}
+                        placeholder="Your organization"
+                        className="form-field"
                       />
                     </div>
-                    
+
                     <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        required
-                        value={formData.email}
-                        onChange={handleChange}
-                        className="unseaf-form-input w-full"
-                        placeholder="your.email@example.com"
+                      <label className="block text-xs font-bold text-gray-600 uppercase tracking-wide mb-2">Inquiry Type *</label>
+                      <select
+                        name="inquiryType" required
+                        value={formData.inquiryType} onChange={handleChange}
+                        className="form-field"
+                      >
+                        {inquiryTypes.map((t) => (
+                          <option key={t.value} value={t.value}>{t.label}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-gray-600 uppercase tracking-wide mb-2">Message *</label>
+                      <textarea
+                        name="message" required rows={5}
+                        value={formData.message} onChange={handleChange}
+                        placeholder="How can we help?"
+                        className="form-field resize-none"
                       />
                     </div>
-                  </div>
 
-                  <div>
-                    <label htmlFor="organization" className="block text-sm font-medium text-gray-700 mb-2">
-                      Organization
-                    </label>
-                    <input
-                      type="text"
-                      id="organization"
-                      name="organization"
-                      value={formData.organization}
-                      onChange={handleChange}
-                      className="unseaf-form-input w-full"
-                      placeholder="Your organization name"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="inquiryType" className="block text-sm font-medium text-gray-700 mb-2">
-                      Inquiry Type *
-                    </label>
-                    <select
-                      id="inquiryType"
-                      name="inquiryType"
-                      required
-                      value={formData.inquiryType}
-                      onChange={handleChange}
-                      className="unseaf-form-input w-full"
+                    <button
+                      type="submit"
+                      className="w-full flex items-center justify-center gap-2 py-4 rounded-full font-bold text-white text-sm hover:scale-105 transition-all"
+                      style={{ background: '#0072CE' }}
                     >
-                      {inquiryTypes.map(type => (
-                        <option key={type.value} value={type.value}>
-                          {type.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
-                      Subject *
-                    </label>
-                    <input
-                      type="text"
-                      id="subject"
-                      name="subject"
-                      required
-                      value={formData.subject}
-                      onChange={handleChange}
-                      className="unseaf-form-input w-full"
-                      placeholder="Brief subject of your inquiry"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                      Message *
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      required
-                      rows={6}
-                      value={formData.message}
-                      onChange={handleChange}
-                      className="unseaf-form-input w-full resize-none"
-                      placeholder="Please provide details about your inquiry..."
-                    />
-                  </div>
-
-                  <Button type="submit" className="unseaf-btn w-full">
-                    <Send className="mr-2 w-4 h-4" />
-                    Send Message
-                  </Button>
-                </form>
-              </div>
+                      <Send className="w-4 h-4" />
+                      Send Message
+                    </button>
+                  </form>
+                </div>
+              </Reveal>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Map Section */}
-      <section className="unseaf-section unseaf-bg-light">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Visit Our Geneva Office</h2>
-            <p className="text-xl text-gray-600">
-              Located in the heart of Geneva's international district, close to major UN agencies and diplomatic missions.
-            </p>
-          </div>
-          
-          {/* Placeholder for map - in a real implementation, you'd use Google Maps or similar */}
-          <div className="bg-gray-300 h-96 rounded-lg flex items-center justify-center">
-            <div className="text-center">
-              <MapPin className="w-16 h-16 text-gray-500 mx-auto mb-4" />
-              <p className="text-gray-600 text-lg">Interactive Map</p>
-              <p className="text-gray-500">Chemin Camille‑Vidart 12, 1209 Geneva, Switzerland</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ─── FAQ ─── */}
+      <section className="py-20" style={{ background: '#f0f7ff' }}>
+        <div className="max-w-3xl mx-auto px-6">
+          <Reveal className="text-center mb-12">
+            <span className="text-xs font-bold tracking-widest text-[#0072CE] uppercase">Quick Answers</span>
+            <h2 className="text-3xl font-black text-gray-900 mt-2">Frequently Asked</h2>
+          </Reveal>
 
-      {/* FAQ Section */}
-      <section className="unseaf-section bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
-            <p className="text-xl text-gray-600">
-              Quick answers to common questions about UNSEAF and our programs.
-            </p>
-          </div>
-          
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                How can I apply for UNSEAF grants?
-              </h3>
-              <p className="text-gray-700">
-                Grant applications are processed through our online portal. Visit our Grants & Impact page 
-                to learn about eligibility criteria and application procedures for different grant programs.
-              </p>
-            </div>
-            
-            <div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                What types of partnerships does UNSEAF seek?
-              </h3>
-              <p className="text-gray-700">
-                We partner with UN agencies, development banks, governments, NGOs, and private sector 
-                organizations that share our commitment to sustainable enterprise development in 
-                crisis-affected and vulnerable communities.
-              </p>
-            </div>
-            
-            <div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                Does UNSEAF work in all countries?
-              </h3>
-              <p className="text-gray-700">
-                UNSEAF currently operates in 50+ countries, primarily focusing on crisis-affected and 
-                vulnerable communities. Our geographic focus is determined by partnership opportunities 
-                and community needs.
-              </p>
-            </div>
-            
-            <div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                How long does the application review process take?
-              </h3>
-              <p className="text-gray-700">
-                Initial application reviews typically take 2-3 weeks. The complete process, including 
-                due diligence and approval, can take 6-12 weeks depending on the complexity and size 
-                of the proposed initiative.
-              </p>
-            </div>
+          <div className="space-y-6">
+            {faqs.map((faq, i) => (
+              <Reveal key={i} delay={i * 80} className="bg-white rounded-2xl p-7 shadow-sm">
+                <h3 className="font-black text-gray-900 mb-3">{faq.q}</h3>
+                <p className="text-gray-500 text-sm leading-relaxed">{faq.a}</p>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -353,4 +246,3 @@ const Contact = () => {
 };
 
 export default Contact;
-
